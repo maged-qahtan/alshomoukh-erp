@@ -1,6 +1,6 @@
 # Dependency license inventory
 
-Generated from committed npm lockfile metadata. This is not a legal review; verify actual package license texts, notices, transitive terms and original code ownership before merging. Missing metadata is not permission to redistribute.
+Generated from committed npm lockfile metadata. This is not legal clearance; verify package license texts, notices and code ownership before merging.
 
 | Installed path | Version | Declared license |
 |---|---|---|
@@ -62,7 +62,7 @@ Generated from committed npm lockfile metadata. This is not a legal review; veri
 | node_modules/nanoid | 3.3.20 | MIT |
 | node_modules/next | 15.5.29 | MIT |
 | node_modules/picocolors | 1.1.1 | ISC |
-| node_modules/postcss | 8.4.31 | MIT |
+| node_modules/postcss | 8.5.34 | MIT |
 | node_modules/react | 19.3.1 | MIT |
 | node_modules/react-dom | 19.3.1 | MIT |
 | node_modules/scheduler | 0.28.0 | MIT |

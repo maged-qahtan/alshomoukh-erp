@@ -21,10 +21,6 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - name: Regenerate lockfile for security override
-        run: |
-          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-          node --input-type=module -e 'import fs from "node:fs"; const s=fs.readFileSync("package-lock.json").toString("base64"); for(let i=0;i<s.length;i+=1000) console.log("LOCK_CHUNK_"+String(i/1000).padStart(5,"0")+":"+s.slice(i,i+1000));'
       - run: npm ci --no-audit --no-fund
       - run: npm run test
       - run: npm run typecheck

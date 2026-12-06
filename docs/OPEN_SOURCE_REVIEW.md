@@ -22,3 +22,6 @@ Screenshot failure diagnosed in both runs: ubuntu-latest resolved to Ubuntu 26.0
 
 ## Audit follow-up
 Runs 47600323815 and 47600326544 passed install, 69 tests, typecheck and build, but npm audit failed on PostCSS <=8.5.22 (one high and one moderate vulnerability reported across PostCSS/Next). Rather than force a major Next upgrade, propose a compatible PostCSS 8.x override starting at 8.5.23; regenerate lockfile in CI and verify audit/build/tests. This is provisional until the new lockfile is committed and validated. Screenshot collection runs independently of audit failure after a successful build, without suppressing audit failure.
+
+## Security override verification
+Run 47600441735, job 145927171903: 69 tests passed, typecheck and build passed, npm audit reported 0 vulnerabilities, desktop/mobile setup screenshot commands completed. Recovered exact generated lockfile bytes from ordered log chunks. PostCSS: node_modules/postcss 8.5.34. Removed temporary regeneration step so CI now verifies committed lockfile via npm ci. No database connection or deployment. Screenshot visual inspection and final CI verification remain separate checks.
