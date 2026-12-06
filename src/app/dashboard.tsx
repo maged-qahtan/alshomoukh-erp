@@ -5,6 +5,7 @@ import type { User } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
 import { formatSAR } from "@/lib/accounting/validate-journal";
 import Operations from "./operations";
+import { csvCell } from "@/lib/accounting/csv";
 
 type Account = { id: string; parent_id: string | null; code: string; name_ar: string; name_en?: string; type: string; is_posting: boolean; is_active: boolean };
 type Line = { account_id: string; debit: string; credit: string; description: string; party_id?: string | null; cost_center_id?: string | null };
@@ -12,7 +13,7 @@ type Entry = { id: string; entry_number: number; entry_date: string; description
 
 const navItems = ["لوحة التحكم", "القيود اليومية", "دليل الحسابات", "العملاء والموردون", "مراكز التكلفة", "الأستاذ العام", "ميزان المراجعة", "قائمة الدخل", "العمليات", "الميزانية العمومية", "التدفقات النقدية", "ملخص الضريبة"];
 const today = new Date().toISOString().slice(0, 10);
-const csvCell = (value: unknown) => '"' + String(value ?? "").replaceAll('"', '""') + '"';
+
 function downloadCsv(filename: string, rows: unknown[][]) {
   const csv = "\uFEFF" + rows.map((row) => row.map(csvCell).join(",")).join("\r\n");
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
@@ -126,6 +127,7 @@ export default function Dashboard() {
     if (companiesError) { setNotice(companiesError.message); setLoadingData(false); return; }
     const companyList = (availableCompanies ?? []) as Array<{id:string;display_name:string;legal_name:string}>;
     setCompanies(companyList);
+    if (!companyList.length) { setCompanyId(null); setLoadingData(false); return; }
     const cid = companyList.some((company) => company.id === companyId) ? companyId! : companyList[0].id;
     setCompanyId(cid);
     const [companyResult, accountResult, periodResult, entryResult, balanceResult, ledgerResult, incomeResult, partyResult, centerResult, sheetResult, cashFlowResult, vatResult] = await Promise.all([

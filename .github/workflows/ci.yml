@@ -14,13 +14,28 @@ jobs:
       NEXT_PUBLIC_SUPABASE_URL: ''
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ''
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
+      - name: Capture generated public dependency lockfile
+        run: |
+          node --input-type=module -e 'import fs from "node:fs"; const s=fs.readFileSync("package-lock.json").toString("base64"); for(let i=0;i<s.length;i+=1000) console.log("LOCK_CHUNK_"+String(i/1000).padStart(5,"0")+":"+s.slice(i,i+1000));'
       - run: npm run test
       - run: npm run typecheck
       - run: npm run build
+      - name: Capture unconfigured local preview
+        run: |
+          npx --yes playwright@1.56.1 install --with-deps chromium
+          npm run start -- --hostname 127.0.0.1 > /tmp/erp-preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:3000/ >/dev/null && break; sleep 1; done
+          mkdir -p preview
+          npx --yes playwright@1.56.1 screenshot --viewport-size="1280,800" http://127.0.0.1:3000/ preview/setup-desktop.png
+          npx --yes playwright@1.56.1 screenshot --viewport-size="390,844" http://127.0.0.1:3000/ preview/setup-mobile.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-preview
+          path: preview/
