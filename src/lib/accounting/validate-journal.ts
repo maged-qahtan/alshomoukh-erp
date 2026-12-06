@@ -13,7 +13,11 @@ export function validateJournalEntry(
   const debitTotalMinor = entry.lines.reduce((sum, line) => sum + line.debitMinor, 0);
   const creditTotalMinor = entry.lines.reduce((sum, line) => sum + line.creditMinor, 0);
 
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(entry.entryDate)) {
+  const parsedDate = new Date(`${entry.entryDate}T00:00:00.000Z`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(entry.entryDate) ||
+      !Number.isFinite(parsedDate.getTime()) ||
+      parsedDate.toISOString().slice(0, 10) !== entry.entryDate ||
+      entry.entryDate.startsWith("0000-")) {
     errors.push("تاريخ القيد غير صالح.");
   }
   if (!entry.description.trim()) errors.push("بيان القيد مطلوب.");
@@ -37,6 +41,10 @@ export function validateJournalEntry(
       errors.push(`${label}: أدخل مبلغاً في المدين أو الدائن فقط.`);
     }
   });
+
+  if (!Number.isSafeInteger(debitTotalMinor) || !Number.isSafeInteger(creditTotalMinor)) {
+    errors.push("إجمالي القيد يتجاوز نطاق الأعداد الصحيحة الآمنة.");
+  }
 
   if (debitTotalMinor <= 0 || creditTotalMinor <= 0) {
     errors.push("يجب أن يحتوي القيد على إجمالي مدين وإجمالي دائن أكبر من صفر.");
