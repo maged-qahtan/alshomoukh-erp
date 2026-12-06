@@ -17,3 +17,5 @@ Baseline improvement commit 78ff57c passed 66/66 tests, typecheck and production
 
 ## Lockfile verification
 Recovered the exact npm-generated lockfile bytes from ordered base64 chunks 00000–00049 in CI run 47600123899, job 145926173352. Parsed as lockfile v3, 70 package records including root, with resolved URLs on registry.npmjs.org. Root dependency declarations match the package manifest. CI now uses npm ci; fresh verification required. The prior run passed 69 tests, typecheck and build. Screenshot capture was not complete at the time of this check. Third-party dependency license inventory and independent code provenance review remain outstanding.
+
+Screenshot failure diagnosed in both runs: ubuntu-latest resolved to Ubuntu 26.04, unsupported by Playwright 1.56.1. Pin CI runner to Ubuntu 24.04 and require HTTP readiness before capture. Add dependency audit (high severity gate). Inventory records lockfile metadata only, not legal clearance or source provenance.
