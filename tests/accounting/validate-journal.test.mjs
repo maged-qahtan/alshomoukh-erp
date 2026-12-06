@@ -126,3 +126,23 @@ test("rejects entries with zero debit or zero credit totals", () => {
   }, accounts);
   assert.ok(result.errors.some((error) => error.includes("أكبر من صفر")));
 });
+
+
+test("rejects impossible calendar dates and accepts a leap day", () => {
+  for (const entryDate of ["2026-02-29", "2026-02-30", "2026-04-31", "2026-13-01", "0000-01-01"]) {
+    assert.equal(validateJournalEntry({...balancedEntry, entryDate}, accounts).valid, false);
+  }
+  assert.equal(validateJournalEntry({...balancedEntry, entryDate: "2028-02-29"}, accounts).valid, true);
+});
+
+test("rejects unsafe aggregate totals even when individual lines are safe and balanced", () => {
+  const lines = [
+    {accountId: "cash", debitMinor: Number.MAX_SAFE_INTEGER, creditMinor: 0},
+    {accountId: "cash", debitMinor: 1, creditMinor: 0},
+    {accountId: "revenue", debitMinor: 0, creditMinor: Number.MAX_SAFE_INTEGER},
+    {accountId: "revenue", debitMinor: 0, creditMinor: 1},
+  ];
+  const result = validateJournalEntry({...balancedEntry, lines}, accounts);
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(error => error.includes("الأعداد الصحيحة الآمنة")));
+});
