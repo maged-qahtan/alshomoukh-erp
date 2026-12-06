@@ -14,12 +14,12 @@ Arabic-speaking small businesses need accessible, auditable accounting workflows
 ## Development (no database needed for checks)
 Use Node.js 22 and npm. From the repository root:
 ```sh
-npm install
+npm ci
 npm test
 npm run typecheck
 npm run build
 ```
-No production credentials are needed for these checks. The test suite includes source-level assertions; it does not establish live PostgreSQL correctness or tenant isolation. A reproducible lockfile is still needed. For connected development, use an isolated instance only after reviewing [database documentation](database/README.md) and [setup notes](docs/SUPABASE_SETUP.md).
+No production credentials are needed for these checks. The test suite includes source-level assertions; it does not establish live PostgreSQL correctness or tenant isolation. The committed npm lockfile enables reproducible dependency installation with npm ci. For connected development, use an isolated instance only after reviewing [database documentation](database/README.md) and [setup notes](docs/SUPABASE_SETUP.md).
 
 ## Contribute
 See [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), [Architecture](ARCHITECTURE.md), [Roadmap](ROADMAP.md), and [accounting rules](docs/ACCOUNTING_RULES.md). Proposed MIT license applies only to original code the licensor has rights to; third-party components retain their own licenses.

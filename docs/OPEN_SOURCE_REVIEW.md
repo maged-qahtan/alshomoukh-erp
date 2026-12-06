@@ -14,3 +14,6 @@ CI is configured to run unit/source tests, typecheck and build without Supabase 
 
 ## Follow-up
 Baseline improvement commit 78ff57c passed 66/66 tests, typecheck and production build on CI run 47599914437; PR run 47599947203 also succeeded. Follow-up changes neutralize spreadsheet formula injection in CSV text, handle empty company results and address CSS/module/action warnings. Added regression tests. CI captures generated lockfile for review and real screenshots of the **unconfigured setup screen only**, not authenticated ERP screens. No database credentials or connection.
+
+## Lockfile verification
+Recovered the exact npm-generated lockfile bytes from ordered base64 chunks 00000–00049 in CI run 47600123899, job 145926173352. Parsed as lockfile v3, 70 package records including root, with resolved URLs on registry.npmjs.org. Root dependency declarations match the package manifest. CI now uses npm ci; fresh verification required. The prior run passed 69 tests, typecheck and build. Screenshot capture was not complete at the time of this check. Third-party dependency license inventory and independent code provenance review remain outstanding.
